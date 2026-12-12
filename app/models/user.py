@@ -42,3 +42,4 @@ class BanUser(BaseModel):
 class UserLimit(BaseModel):
     name: str
     limit: int
+    real_name: str | None = None

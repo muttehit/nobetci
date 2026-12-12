@@ -3,7 +3,7 @@ import inspect
 import logging
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
-from app.config import ACCEPTED, BAN_LAST_USER, DB_REQUEST_LIMIT_ON_CHECKING, DEFAULT_LIMIT, IUL, STL
+from app.config import ACCEPTED, BAN_LAST_USER, DB_REQUEST_LIMIT_ON_CHECKING, DEFAULT_LIMIT, IUL, PANEL_TYPE, STL
 from app.db.models import ExceptedIP, UserLimit
 from app.models.user import User
 from app.nobetnode import nodes
@@ -80,7 +80,12 @@ class CheckService:
 
             self._storage.delete_user(userByEmail.name, userByEmail.ip)
 
-            log_message = 'banned user ' + userByEmail.name+" with ip " + userByEmail.ip + \
+            if PANEL_TYPE == "pasarguard" and specify_user and specify_user.real_name:
+                name = specify_user.real_name
+            else:
+                name = userByEmail.name
+
+            log_message = 'banned user ' + name + " with ip " + userByEmail.ip + \
                 '\nnode: '+userByEmail.node + "\ninbound: "+userByEmail.inbound
             if ACCEPTED:
                 log_message += '\naccepted: '+userByEmail.accepted

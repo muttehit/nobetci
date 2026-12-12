@@ -1,12 +1,13 @@
 import asyncio
-from app.config import PANEL_ADDRESS, PANEL_CUSTOM_NODES, PANEL_PASSWORD, PANEL_USERNAME
+from app.config import PANEL_ADDRESS, PANEL_APIKEY, PANEL_CUSTOM_NODES, PANEL_PASSWORD, PANEL_USERNAME, SYNC_WITH_PANEL
+from app.db.pasarguard_db import PasarGuardDB
 from app.models.panel import Panel
 from app.service.check_service import CheckService
 from app.service.pg_node_service import TASKS, PGNodeService
 from app.tasks.nodes import nodes_startup
 from app import user_limit_db, storage
 from app.db import node_db
-from app.utils.panel.pasarguard_panel import get_pg_nodes
+from app.utils.panel.pasarguard_panel import get_pg_nodes, get_token
 
 
 async def start_pg_node_tasks():
@@ -15,11 +16,12 @@ async def start_pg_node_tasks():
     paneltype = Panel(
         username=PANEL_USERNAME,
         password=PANEL_PASSWORD,
+        api_key=PANEL_APIKEY,
         domain=PANEL_ADDRESS,
     )
 
     node_service = PGNodeService(CheckService(
-        storage, user_limit_db))
+        storage, SYNC_WITH_PANEL and PasarGuardDB(await get_token(paneltype)) or user_limit_db))
 
     pg_nodes = await get_pg_nodes(paneltype)
 

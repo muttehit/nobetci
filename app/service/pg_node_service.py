@@ -43,6 +43,7 @@ class PGNodeService:
                     headers = {
                         "Authorization": f"Bearer {get_panel_token.token}",
                         "Accept": "text/event-stream",
+                        "x-api-key": f"{get_panel_token.token}"
                     }
 
                     async with httpx.AsyncClient(verify=ssl_context) as client:
