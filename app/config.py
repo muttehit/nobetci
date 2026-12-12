@@ -27,6 +27,7 @@ ACCEPTED = config("ACCEPTED", cast=bool, default=False)
 
 PANEL_USERNAME = config("PANEL_USERNAME", default="")
 PANEL_PASSWORD = config("PANEL_PASSWORD", default="")
+PANEL_APIKEY = config("PANEL_APIKEY", default=None)
 PANEL_ADDRESS = config("PANEL_ADDRESS", default="")
 PANEL_CUSTOM_NODES_ENV = config("PANEL_CUSTOM_NODES", default=None)
 PANEL_CUSTOM_NODES = PANEL_CUSTOM_NODES_ENV and [
